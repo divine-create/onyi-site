@@ -1,0 +1,710 @@
+<!DOCTYPE html><html lang="en" data-theme="dark" data-theme-option="dark"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#111114"/><script type="application/json" id="bolt-build-info">{"revision":"7996f18","release":"7996f1880820e6e3bd683d2efb30e9ba4ffeb4cb"}</script><script>(function setMinViewport() {
+  const MIN_WIDTH = 360;
+  const meta = document.querySelector('meta[name="viewport"]');
+
+  if (!meta) {
+    return;
+  }
+
+  function update() {
+    /**
+     * Never let the layout drop below the min width: on narrower screens the
+     * browser scales the page down to fit instead of reflowing or scrolling.
+     */
+    const width = Math.max(window.screen.width, MIN_WIDTH);
+    meta.setAttribute('content', 'width=' + width);
+  }
+
+  update();
+  window.addEventListener('resize', update);
+  window.addEventListener('orientationchange', update);
+})();
+</script><script>(function detectTheme() {
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  globalThis.prefersDark = prefersDark;
+
+  const themeOption = document.documentElement.getAttribute('data-theme-option');
+
+  if (themeOption === 'system') {
+    document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+  }
+})();
+</script><link rel="stylesheet" href="/assets/EmptyState-DhZFw4D6.css#"/><link rel="stylesheet" href="/assets/root-DHfvgRm6.css"/><link rel="stylesheet" href="/assets/HomepageBackground-C6gt9QqX.css#"/><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"/><link rel="icon" href="/static/favicon-48x48.png" type="image/png" sizes="48x48"/><link rel="icon" href="/static/favicon-96x96.png" type="image/png" sizes="96x96"/><link rel="icon" href="/static/favicon-192x192.png" type="image/png" sizes="192x192"/><link rel="apple-touch-icon" href="/static/apple-touch-icon.png" sizes="180x180"/><link rel="stylesheet" href="/assets/tailwind-compat-DeJTMLhw.css"/><link rel="stylesheet" href="/assets/index-Co857KIk.css"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="preload" href="/static/fonts/inter-display-semibold.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="preload" href="/static/fonts/inter-display-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"/><link rel="stylesheet" href="/static/fonts/fonts.css"/><script>(function createWorkaroundGlobal() {
+  /**
+   * A bug in wrangler injects a __name call in these script tags.
+   *
+   * @see https://github.com/cloudflare/workers-sdk/issues/7107#issuecomment-2454829854
+   */
+  window['__' + 'name'] = () => {
+    // noop
+  };
+})();
+</script><script>// prevent modifications to the DOM until hydration is finished
+(function blockDOMMutations() {
+  let allowed = false;
+
+  const observer = new MutationObserver((mutations) => {
+    observer.disconnect();
+
+    // we iterate backwards so that the oldValue is always correct by the end, in the case of simultaneous changes
+    mutations.reverse().forEach((mutation) => {
+      if (mutation.type === 'childList') {
+        mutation.addedNodes.forEach((node) => {
+          /**
+           * Modifications to the head do not affect hydration (vite uses this for HMR styles).
+           *
+           * Nodes added as children of the body do not affect hydration (WebContainer uses this for the iframe).
+           */
+          if ([document.head, document.body, document.documentElement].includes(node.parentNode)) {
+            return;
+          }
+
+          if (node.parentNode) {
+            node.parentNode.removeChild(node);
+          }
+        });
+
+        mutation.removedNodes.forEach((node) => {
+          if (mutation.previousSibling) {
+            mutation.target.insertBefore(node, mutation.previousSibling.nextSibling);
+          } else if (mutation.target) {
+            mutation.target.appendChild(node);
+          }
+        });
+      }
+
+      if (mutation.type === 'attributes') {
+        const { target, attributeName, oldValue } = mutation;
+
+        if (attributeName) {
+          if (oldValue === null) {
+            target.removeAttribute(attributeName);
+          } else {
+            target.setAttribute(attributeName, oldValue);
+          }
+        }
+      }
+
+      if (mutation.type === 'characterData') {
+        mutation.target.data = mutation.oldValue ?? '';
+      }
+    });
+
+    observe();
+  });
+
+  function observe() {
+    /**
+     * Deferred module scripts (the client entry that calls __allowDOMMutations and
+     * starts hydration) run BEFORE DOMContentLoaded. Without this guard the observer
+     * would re-arm here after hydration has already begun and revert React's own DOM
+     * writes, breaking hydration ("Root did not complete").
+     */
+    if (allowed) {
+      return;
+    }
+
+    observer.observe(document, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeOldValue: true,
+      characterData: true,
+      characterDataOldValue: true,
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', observe);
+
+  window.__allowDOMMutations = () => {
+    allowed = true;
+    window.removeEventListener('DOMContentLoaded', observe);
+    observer.disconnect();
+    window.__loadingPrompt = document.querySelector('textarea')?.value;
+  };
+})();
+</script><meta name="sentry-trace" content="43960f6bb37f42029160b23fb352687f-a3f2ce4048f0113a-0"/><meta name="baggage" content="sentry-environment=production,sentry-release=7996f1880820e6e3bd683d2efb30e9ba4ffeb4cb,sentry-public_key=a2f02ffb9d5f16260f262b40e72c0efe,sentry-trace_id=43960f6bb37f42029160b23fb352687f,sentry-org_id=4509445939331072,sentry-transaction=GET%20%2Flogin,sentry-sampled=false,sentry-sample_rand=0.986371642347154,sentry-sample_rate=0.5"/></head><body class="bg-bolt-ds-bgAlt"><div id="root" class="w-full h-full"><div class="relative min-h-screen flex items-center justify-center"><div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0"><div class="_image_ojxip_7"></div></div></div><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section></div><script>((storageKey2, restoreKey) => {
+    if (!window.history.state || !window.history.state.key) {
+      let key = Math.random().toString(32).slice(2);
+      window.history.replaceState({ key }, "");
+    }
+    try {
+      let positions = JSON.parse(sessionStorage.getItem(storageKey2) || "{}");
+      let storedY = positions[restoreKey || window.history.state.key];
+      if (typeof storedY === "number") {
+        window.scrollTo(0, storedY);
+      }
+    } catch (error7) {
+      console.error(error7);
+      sessionStorage.removeItem(storageKey2);
+    }
+  })("react-router-scroll-positions", null)</script><link rel="modulepreload" href="/assets/entry.client-_t-79gFM.js"/><link rel="modulepreload" href="/assets/react-vendor-DLuvH_9l.js"/><link rel="modulepreload" href="/assets/app-version-qZ5G5fxs.js"/><link rel="modulepreload" href="/assets/index.esm-B2oPjXRv.js"/><link rel="modulepreload" href="/assets/sentry.client-BttvHczj.js"/><link rel="modulepreload" href="/assets/breadcrumbs-Bk5fmBwL.js"/><link rel="modulepreload" href="/assets/Toast-BrLCqr9G.js"/><link rel="modulepreload" href="/assets/EmptyState-Dkqg0twX.js"/><link rel="modulepreload" href="/assets/constants-B0YXr-_L.js"/><link rel="modulepreload" href="/assets/index-BdZPPtH1.js"/><link rel="modulepreload" href="/assets/bundle-mjs-5MOacnAK.js"/><link rel="modulepreload" href="/assets/root-BA7KVSu_.js"/><link rel="modulepreload" href="/assets/ErrorBoundary-D6FoWnFH.js"/><link rel="modulepreload" href="/assets/index-CqvIVCYh.js"/><link rel="modulepreload" href="/assets/stripIndents-pFh2tRUP.js"/><link rel="modulepreload" href="/assets/compare-IkewsJlg-C8D1NgWi.js"/><link rel="modulepreload" href="/assets/client-only-ClvFFS_S.js"/><link rel="modulepreload" href="/assets/analytics-BnQemNt5.js"/><link rel="modulepreload" href="/assets/registration-DU_0UmOi.js"/><link rel="modulepreload" href="/assets/growthbook-Bv_mAtKD.js"/><link rel="modulepreload" href="/assets/theme-CL8mBOZN.js"/><link rel="modulepreload" href="/assets/index--JlMkeIE.js"/><link rel="modulepreload" href="/assets/login-C1ATH-LA.js"/><link rel="modulepreload" href="/assets/settings-DXA4oNCQ.js"/><link rel="modulepreload" href="/assets/Alert-zKTwMAJW.js"/><link rel="modulepreload" href="/assets/cello-attribution-Drxeg672.js"/><link rel="modulepreload" href="/assets/login-BxRXex2I.js"/><link rel="modulepreload" href="/assets/preload-helper-BajDbBSX.js"/><link rel="modulepreload" href="/assets/authFlowRoutes-0PvSSBdp.js"/><link rel="modulepreload" href="/assets/cello-config-BXEYGcji.js"/><link rel="modulepreload" href="/assets/queryClient-BLaJ4JcK.js"/><link rel="modulepreload" href="/assets/QueryClientProvider-1huJhNs_.js"/><link rel="modulepreload" href="/assets/urls-QtpcKJeL.js"/><link rel="modulepreload" href="/assets/database-tabs-DvZimEH-.js"/><link rel="modulepreload" href="/assets/Header-DDaiJoeU.js"/><link rel="modulepreload" href="/assets/lifecycle-events-uN7HTNsN.js"/><link rel="modulepreload" href="/assets/organizations-CymIxhd9.js"/><link rel="modulepreload" href="/assets/util-DfKPFfRj.js"/><link rel="modulepreload" href="/assets/url-BKkbTrzF.js"/><link rel="modulepreload" href="/assets/index-BwBwXA76.js"/><link rel="modulepreload" href="/assets/classNames-BM_Cwa33.js"/><link rel="modulepreload" href="/assets/plan-info-Dk5U61YQ.js"/><link rel="modulepreload" href="/assets/theme-CaxmedKW.js"/><link rel="modulepreload" href="/assets/domains-BPF-DPR-.js"/><link rel="modulepreload" href="/assets/domains-Daf0Ww9x.js"/><link rel="modulepreload" href="/assets/local-storage-D3fvnq3W.js"/><link rel="modulepreload" href="/assets/retry-CWYgbSge.js"/><link rel="modulepreload" href="/assets/menu-3SGvuFbb.js"/><link rel="modulepreload" href="/assets/animationVariants-DWRCgRZB.js"/><link rel="modulepreload" href="/assets/easings-BOVV0Q1z.js"/><link rel="modulepreload" href="/assets/Link-Dzr2K7Gk.js"/><link rel="modulepreload" href="/assets/index-RwkomEVb.js"/><link rel="modulepreload" href="/assets/ai-BNUqYxZS.js"/><link rel="modulepreload" href="/assets/logger-h7KxytX5.js"/><link rel="modulepreload" href="/assets/index-C90NQ4Sw.js"/><link rel="modulepreload" href="/assets/noops-TSSrUl-c.js"/><link rel="modulepreload" href="/assets/page-visibility-BC3ORuJ_.js"/><link rel="modulepreload" href="/assets/text_line_stream-DtdTslVH.js"/><link rel="modulepreload" href="/assets/path-C47uQrgn.js"/><link rel="modulepreload" href="/assets/workDir-C_ZwaHPE.js"/><link rel="modulepreload" href="/assets/store-BUkUzLv4.js"/><link rel="modulepreload" href="/assets/chat-hooks-h75p4JSP.js"/><link rel="modulepreload" href="/assets/download-rUGbmDk0.js"/><link rel="modulepreload" href="/assets/debounce-B4YXEPY3.js"/><link rel="modulepreload" href="/assets/plural-DHUPwgOU.js"/><link rel="modulepreload" href="/assets/artifacts-DxQBXx56.js"/><link rel="modulepreload" href="/assets/description-D7ub7pB_.js"/><link rel="modulepreload" href="/assets/unreachable-dJ0nIuQ4.js"/><link rel="modulepreload" href="/assets/AccountDisplay-DgUtFHVl.js"/><link rel="modulepreload" href="/assets/ClippedTextTooltip-DkvAV3Ea.js"/><link rel="modulepreload" href="/assets/useQuery-DD5I-TgC.js"/><link rel="modulepreload" href="/assets/query-Dh0soZXe.js"/><link rel="modulepreload" href="/assets/useMutation-RA7yxlWM.js"/><link rel="modulepreload" href="/assets/mutation-DKLZDgTz.js"/><link rel="modulepreload" href="/assets/proctor-CKzx0JYy.js"/><link rel="modulepreload" href="/assets/projects-CBjhVS9K.js"/><link rel="modulepreload" href="/assets/user-BZiWYP9_.js"/><link rel="modulepreload" href="/assets/github-branch-switch-9MV0BBiQ.js"/><link rel="modulepreload" href="/assets/init-ref-BqF48-7L.js"/><link rel="modulepreload" href="/assets/withSpinner-DGE-K6ya.js"/><link rel="modulepreload" href="/assets/client-error-DejbHZY5.js"/><link rel="modulepreload" href="/assets/confetti-C1zws9lR.js"/><link rel="modulepreload" href="/assets/confetti.module-W9IyG_S9.js"/><link rel="modulepreload" href="/assets/openWithStackblitzAuth-BbTfjzx4.js"/><link rel="modulepreload" href="/assets/useProjectsOwnerContext-BHtCNx4L.js"/><link rel="modulepreload" href="/assets/useProjectRename-Cn_Q0otH.js"/><link rel="modulepreload" href="/assets/teamTemplates-75-Wfp8S.js"/><link rel="modulepreload" href="/assets/queryOptions-dfte2Pzq.js"/><link rel="modulepreload" href="/assets/mutationOptions-DuEc1oJu.js"/><link rel="modulepreload" href="/assets/site-protection-DK4eFFNL.js"/><link rel="modulepreload" href="/assets/teamPlans-DEjTM-Yf.js"/><link rel="modulepreload" href="/assets/team-CX-gifon.js"/><link rel="modulepreload" href="/assets/format-CZ3S6TW9.js"/><link rel="modulepreload" href="/assets/UpgradePlanDialogs-Bw1AeGr5.js"/><link rel="modulepreload" href="/assets/useFreeTrialVariant-omf54RZC.js"/><link rel="modulepreload" href="/assets/useFeatureFlags-DPW2t7D7.js"/><link rel="modulepreload" href="/assets/LoadingDots-DZdyosYf.js"/><link rel="modulepreload" href="/assets/formatDistance-CHj0AQ5u.js"/><link rel="modulepreload" href="/assets/TextShimmer-Cir9cwIw.js"/><link rel="modulepreload" href="/assets/agent-SDvmgqi2.js"/><link rel="modulepreload" href="/assets/useApplications-CpFFoY2e.js"/><link rel="modulepreload" href="/assets/unpublish-project-BAL5M2Tx.js"/><link rel="modulepreload" href="/assets/ConfirmationDialog.client-m7C4YRcZ.js"/><link rel="modulepreload" href="/assets/sites-BzgYvXms.js"/><link rel="modulepreload" href="/assets/version-history-YYGO1wbB.js"/><link rel="modulepreload" href="/assets/LazyLoadWrapper-3MwbltEc.js"/><link rel="modulepreload" href="/assets/HomepageBackground-GMJFoSX2.js"/><link rel="modulepreload" href="/assets/BoltLogoSimple-Cyjyn4c3.js"/><link rel="modulepreload" href="/assets/infiniteQueryBehavior-CHv34KmE.js"/><link rel="modulepreload" href="/assets/login-D1Xzu7W9.js"/><script>window.__reactRouterContext = {"basename":"/","future":{"unstable_optimizeDeps":false,"v8_passThroughRequests":false,"v8_trailingSlashAwareDataRequests":false,"unstable_previewServerPrerendering":false,"v8_middleware":false,"v8_splitRouteModules":false,"v8_viteEnvironmentApi":false},"routeDiscovery":{"mode":"lazy","manifestPath":"/__manifest"},"ssr":true,"isSpaMode":false};window.__reactRouterContext.stream = new ReadableStream({start(controller){window.__reactRouterContext.streamController = controller;}}).pipeThrough(new TextEncoderStream());</script><script type="module" async="">;
+import * as route0 from "/assets/root-BA7KVSu_.js";
+import * as route1 from "/assets/login-D1Xzu7W9.js";
+  window.__reactRouterManifest = {
+  "entry": {
+    "module": "/assets/entry.client-_t-79gFM.js",
+    "imports": [
+      "/assets/react-vendor-DLuvH_9l.js",
+      "/assets/app-version-qZ5G5fxs.js",
+      "/assets/index.esm-B2oPjXRv.js",
+      "/assets/sentry.client-BttvHczj.js",
+      "/assets/breadcrumbs-Bk5fmBwL.js",
+      "/assets/Toast-BrLCqr9G.js",
+      "/assets/EmptyState-Dkqg0twX.js",
+      "/assets/constants-B0YXr-_L.js",
+      "/assets/index-BdZPPtH1.js",
+      "/assets/bundle-mjs-5MOacnAK.js"
+    ],
+    "css": [
+      "/assets/EmptyState-DhZFw4D6.css#"
+    ]
+  },
+  "routes": {
+    "root": {
+      "id": "root",
+      "path": "",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": true,
+      "module": "/assets/root-BA7KVSu_.js",
+      "imports": [
+        "/assets/react-vendor-DLuvH_9l.js",
+        "/assets/app-version-qZ5G5fxs.js",
+        "/assets/index.esm-B2oPjXRv.js",
+        "/assets/sentry.client-BttvHczj.js",
+        "/assets/breadcrumbs-Bk5fmBwL.js",
+        "/assets/Toast-BrLCqr9G.js",
+        "/assets/EmptyState-Dkqg0twX.js",
+        "/assets/constants-B0YXr-_L.js",
+        "/assets/index-BdZPPtH1.js",
+        "/assets/bundle-mjs-5MOacnAK.js",
+        "/assets/ErrorBoundary-D6FoWnFH.js",
+        "/assets/index-CqvIVCYh.js",
+        "/assets/stripIndents-pFh2tRUP.js",
+        "/assets/compare-IkewsJlg-C8D1NgWi.js",
+        "/assets/client-only-ClvFFS_S.js",
+        "/assets/analytics-BnQemNt5.js",
+        "/assets/registration-DU_0UmOi.js",
+        "/assets/growthbook-Bv_mAtKD.js",
+        "/assets/theme-CL8mBOZN.js",
+        "/assets/index--JlMkeIE.js",
+        "/assets/login-C1ATH-LA.js",
+        "/assets/settings-DXA4oNCQ.js",
+        "/assets/Alert-zKTwMAJW.js",
+        "/assets/cello-attribution-Drxeg672.js",
+        "/assets/login-BxRXex2I.js",
+        "/assets/preload-helper-BajDbBSX.js",
+        "/assets/authFlowRoutes-0PvSSBdp.js",
+        "/assets/cello-config-BXEYGcji.js",
+        "/assets/queryClient-BLaJ4JcK.js",
+        "/assets/QueryClientProvider-1huJhNs_.js",
+        "/assets/urls-QtpcKJeL.js",
+        "/assets/database-tabs-DvZimEH-.js",
+        "/assets/Header-DDaiJoeU.js",
+        "/assets/lifecycle-events-uN7HTNsN.js",
+        "/assets/organizations-CymIxhd9.js",
+        "/assets/util-DfKPFfRj.js",
+        "/assets/url-BKkbTrzF.js",
+        "/assets/index-BwBwXA76.js",
+        "/assets/classNames-BM_Cwa33.js",
+        "/assets/plan-info-Dk5U61YQ.js",
+        "/assets/theme-CaxmedKW.js",
+        "/assets/domains-BPF-DPR-.js",
+        "/assets/domains-Daf0Ww9x.js",
+        "/assets/local-storage-D3fvnq3W.js",
+        "/assets/retry-CWYgbSge.js",
+        "/assets/menu-3SGvuFbb.js",
+        "/assets/animationVariants-DWRCgRZB.js",
+        "/assets/easings-BOVV0Q1z.js",
+        "/assets/Link-Dzr2K7Gk.js",
+        "/assets/index-RwkomEVb.js",
+        "/assets/ai-BNUqYxZS.js",
+        "/assets/logger-h7KxytX5.js",
+        "/assets/index-C90NQ4Sw.js",
+        "/assets/noops-TSSrUl-c.js",
+        "/assets/page-visibility-BC3ORuJ_.js",
+        "/assets/text_line_stream-DtdTslVH.js",
+        "/assets/path-C47uQrgn.js",
+        "/assets/workDir-C_ZwaHPE.js",
+        "/assets/store-BUkUzLv4.js",
+        "/assets/chat-hooks-h75p4JSP.js",
+        "/assets/download-rUGbmDk0.js",
+        "/assets/debounce-B4YXEPY3.js",
+        "/assets/plural-DHUPwgOU.js",
+        "/assets/artifacts-DxQBXx56.js",
+        "/assets/description-D7ub7pB_.js",
+        "/assets/unreachable-dJ0nIuQ4.js",
+        "/assets/AccountDisplay-DgUtFHVl.js",
+        "/assets/ClippedTextTooltip-DkvAV3Ea.js",
+        "/assets/useQuery-DD5I-TgC.js",
+        "/assets/query-Dh0soZXe.js",
+        "/assets/useMutation-RA7yxlWM.js",
+        "/assets/mutation-DKLZDgTz.js",
+        "/assets/proctor-CKzx0JYy.js",
+        "/assets/projects-CBjhVS9K.js",
+        "/assets/user-BZiWYP9_.js",
+        "/assets/github-branch-switch-9MV0BBiQ.js",
+        "/assets/init-ref-BqF48-7L.js",
+        "/assets/withSpinner-DGE-K6ya.js",
+        "/assets/client-error-DejbHZY5.js",
+        "/assets/confetti-C1zws9lR.js",
+        "/assets/confetti.module-W9IyG_S9.js",
+        "/assets/openWithStackblitzAuth-BbTfjzx4.js",
+        "/assets/useProjectsOwnerContext-BHtCNx4L.js",
+        "/assets/useProjectRename-Cn_Q0otH.js",
+        "/assets/teamTemplates-75-Wfp8S.js",
+        "/assets/queryOptions-dfte2Pzq.js",
+        "/assets/mutationOptions-DuEc1oJu.js",
+        "/assets/site-protection-DK4eFFNL.js",
+        "/assets/teamPlans-DEjTM-Yf.js",
+        "/assets/team-CX-gifon.js",
+        "/assets/format-CZ3S6TW9.js",
+        "/assets/UpgradePlanDialogs-Bw1AeGr5.js",
+        "/assets/useFreeTrialVariant-omf54RZC.js",
+        "/assets/useFeatureFlags-DPW2t7D7.js",
+        "/assets/LoadingDots-DZdyosYf.js",
+        "/assets/formatDistance-CHj0AQ5u.js",
+        "/assets/TextShimmer-Cir9cwIw.js",
+        "/assets/agent-SDvmgqi2.js",
+        "/assets/useApplications-CpFFoY2e.js",
+        "/assets/unpublish-project-BAL5M2Tx.js",
+        "/assets/ConfirmationDialog.client-m7C4YRcZ.js",
+        "/assets/sites-BzgYvXms.js",
+        "/assets/version-history-YYGO1wbB.js",
+        "/assets/LazyLoadWrapper-3MwbltEc.js",
+        "/assets/HomepageBackground-GMJFoSX2.js",
+        "/assets/BoltLogoSimple-Cyjyn4c3.js",
+        "/assets/infiniteQueryBehavior-CHv34KmE.js"
+      ],
+      "css": [
+        "/assets/EmptyState-DhZFw4D6.css#",
+        "/assets/root-DHfvgRm6.css",
+        "/assets/HomepageBackground-C6gt9QqX.css#"
+      ]
+    },
+    "routes/login": {
+      "id": "routes/login",
+      "parentId": "root",
+      "path": "login",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": false,
+      "module": "/assets/login-D1Xzu7W9.js",
+      "imports": [
+        "/assets/login-BxRXex2I.js",
+        "/assets/react-vendor-DLuvH_9l.js",
+        "/assets/EmptyState-Dkqg0twX.js",
+        "/assets/bundle-mjs-5MOacnAK.js",
+        "/assets/client-only-ClvFFS_S.js",
+        "/assets/index--JlMkeIE.js",
+        "/assets/preload-helper-BajDbBSX.js",
+        "/assets/settings-DXA4oNCQ.js",
+        "/assets/logger-h7KxytX5.js",
+        "/assets/index-BdZPPtH1.js",
+        "/assets/analytics-BnQemNt5.js",
+        "/assets/app-version-qZ5G5fxs.js",
+        "/assets/sentry.client-BttvHczj.js",
+        "/assets/index-C90NQ4Sw.js",
+        "/assets/constants-B0YXr-_L.js",
+        "/assets/Toast-BrLCqr9G.js",
+        "/assets/noops-TSSrUl-c.js",
+        "/assets/page-visibility-BC3ORuJ_.js",
+        "/assets/HomepageBackground-GMJFoSX2.js",
+        "/assets/classNames-BM_Cwa33.js",
+        "/assets/LoadingDots-DZdyosYf.js",
+        "/assets/BoltLogoSimple-Cyjyn4c3.js",
+        "/assets/urls-QtpcKJeL.js",
+        "/assets/lifecycle-events-uN7HTNsN.js",
+        "/assets/login-C1ATH-LA.js",
+        "/assets/index-CqvIVCYh.js",
+        "/assets/registration-DU_0UmOi.js",
+        "/assets/cello-attribution-Drxeg672.js",
+        "/assets/theme-CL8mBOZN.js",
+        "/assets/retry-CWYgbSge.js",
+        "/assets/url-BKkbTrzF.js"
+      ],
+      "css": [
+        "/assets/EmptyState-DhZFw4D6.css#",
+        "/assets/HomepageBackground-C6gt9QqX.css#"
+      ]
+    },
+    "routes/_chat": {
+      "id": "routes/_chat",
+      "parentId": "root",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat-7sdWMMQp.js",
+      "imports": [
+        "/assets/preload-helper-BajDbBSX.js",
+        "/assets/react-vendor-DLuvH_9l.js",
+        "/assets/index-CqvIVCYh.js",
+        "/assets/client-only-ClvFFS_S.js",
+        "/assets/EmptyState-Dkqg0twX.js",
+        "/assets/AgentSwitchDialog-BAzJxABx.js",
+        "/assets/index--JlMkeIE.js",
+        "/assets/Toast-BrLCqr9G.js",
+        "/assets/organizations-CymIxhd9.js",
+        "/assets/constants-B0YXr-_L.js",
+        "/assets/useV1AgentRetired-Cy_PdFnn.js",
+        "/assets/MembersTable-Bbj2qgm_.js",
+        "/assets/designSystemStepper-jWzg1wV9.js",
+        "/assets/persistentBanner-CLh_xZg9.js",
+        "/assets/team-CX-gifon.js",
+        "/assets/classNames-BM_Cwa33.js",
+        "/assets/withSpinner-DGE-K6ya.js",
+        "/assets/analytics-BnQemNt5.js",
+        "/assets/registration-DU_0UmOi.js",
+        "/assets/settings-DXA4oNCQ.js",
+        "/assets/confetti-C1zws9lR.js",
+        "/assets/TransferProjectDialogContent-SWhPDv8y.js",
+        "/assets/store-BUkUzLv4.js",
+        "/assets/description-D7ub7pB_.js",
+        "/assets/availableDomains-Bf4_cPjW.js",
+        "/assets/useFeatureFlags-DPW2t7D7.js",
+        "/assets/Alert-zKTwMAJW.js",
+        "/assets/useDesignSystemMutationHelpers-DDOlp4WK.js",
+        "/assets/useDesignSystemDraft-C3cRHaCy.js",
+        "/assets/useDesignSystems-DdKe6l9d.js",
+        "/assets/urls-QtpcKJeL.js",
+        "/assets/menu-3SGvuFbb.js",
+        "/assets/logger-h7KxytX5.js",
+        "/assets/index-BdZPPtH1.js",
+        "/assets/useQuery-DD5I-TgC.js",
+        "/assets/StripeLogo-BbA20jRm.js",
+        "/assets/index-RwkomEVb.js",
+        "/assets/queryOptions-dfte2Pzq.js",
+        "/assets/useFreeTrialVariant-omf54RZC.js",
+        "/assets/format-CZ3S6TW9.js",
+        "/assets/organizations-CCVXy37u.js",
+        "/assets/retry-CWYgbSge.js",
+        "/assets/LazyLoadWrapper-3MwbltEc.js",
+        "/assets/IndexLayout-_PqgPt44.js",
+        "/assets/meta-OkXl-vg1.js",
+        "/assets/noops-TSSrUl-c.js",
+        "/assets/bundle-mjs-5MOacnAK.js",
+        "/assets/app-version-qZ5G5fxs.js",
+        "/assets/sentry.client-BttvHczj.js",
+        "/assets/page-visibility-BC3ORuJ_.js",
+        "/assets/cello-attribution-Drxeg672.js",
+        "/assets/util-DfKPFfRj.js",
+        "/assets/url-BKkbTrzF.js",
+        "/assets/index-BwBwXA76.js",
+        "/assets/chat-hooks-h75p4JSP.js",
+        "/assets/agent-SDvmgqi2.js",
+        "/assets/growthbook-Bv_mAtKD.js",
+        "/assets/MemberDescription-D3KTAW9g.js",
+        "/assets/SearchInput-CY2bXSNA.js",
+        "/assets/debounce-B4YXEPY3.js",
+        "/assets/ActionMenu-06rb6gVL.js",
+        "/assets/useRequestUpgrade-B1cSH1J4.js",
+        "/assets/AccountDisplay-DgUtFHVl.js",
+        "/assets/plan-info-Dk5U61YQ.js",
+        "/assets/ClippedTextTooltip-DkvAV3Ea.js",
+        "/assets/Pagination-DfuToD-N.js",
+        "/assets/usePaginatedData-C94WWb-A.js",
+        "/assets/local-storage-D3fvnq3W.js",
+        "/assets/openWithStackblitzAuth-BbTfjzx4.js",
+        "/assets/plural-DHUPwgOU.js",
+        "/assets/index-C90NQ4Sw.js",
+        "/assets/theme-CL8mBOZN.js",
+        "/assets/lifecycle-events-uN7HTNsN.js",
+        "/assets/confetti.module-W9IyG_S9.js",
+        "/assets/LoadingDots-DZdyosYf.js",
+        "/assets/netlify-DwNYFhP7.js",
+        "/assets/QueryClientProvider-1huJhNs_.js",
+        "/assets/useMutation-RA7yxlWM.js",
+        "/assets/mutation-DKLZDgTz.js",
+        "/assets/projects-CBjhVS9K.js",
+        "/assets/user-BZiWYP9_.js",
+        "/assets/site-protection-DK4eFFNL.js",
+        "/assets/sites-BzgYvXms.js",
+        "/assets/AccountSelectMenu-Cvq5h1c8.js",
+        "/assets/Link-Dzr2K7Gk.js",
+        "/assets/animationVariants-DWRCgRZB.js",
+        "/assets/easings-BOVV0Q1z.js",
+        "/assets/domains-Daf0Ww9x.js",
+        "/assets/designSystems-CzzOxPkI.js",
+        "/assets/mutationOptions-DuEc1oJu.js",
+        "/assets/index-BQLwFoe3.js",
+        "/assets/query-Dh0soZXe.js",
+        "/assets/ai-BNUqYxZS.js",
+        "/assets/text_line_stream-DtdTslVH.js",
+        "/assets/path-C47uQrgn.js",
+        "/assets/workDir-C_ZwaHPE.js",
+        "/assets/download-rUGbmDk0.js",
+        "/assets/artifacts-DxQBXx56.js",
+        "/assets/unreachable-dJ0nIuQ4.js",
+        "/assets/teamPlans-DEjTM-Yf.js",
+        "/assets/Logo-SXlzmiVj.js",
+        "/assets/index-Ikn0f-II.js",
+        "/assets/index-DX6JlHDG.js",
+        "/assets/index-DZie5LRP.js",
+        "/assets/formatDistanceToNow-At4ih0ly.js",
+        "/assets/constructNow-4SAbd7k3.js",
+        "/assets/formatDistance-CHj0AQ5u.js",
+        "/assets/command-BZKtWeYY.js",
+        "/assets/AccountSelector.client-BxpG60Lp.js",
+        "/assets/useDashboardLayout-C0wUdRS9.js",
+        "/assets/cello-config-BXEYGcji.js",
+        "/assets/authFlowRoutes-0PvSSBdp.js",
+        "/assets/Header-DDaiJoeU.js",
+        "/assets/login-BxRXex2I.js",
+        "/assets/HomepageBackground-GMJFoSX2.js",
+        "/assets/BoltLogoSimple-Cyjyn4c3.js",
+        "/assets/login-C1ATH-LA.js",
+        "/assets/theme-CaxmedKW.js",
+        "/assets/domains-BPF-DPR-.js",
+        "/assets/proctor-CKzx0JYy.js",
+        "/assets/github-branch-switch-9MV0BBiQ.js",
+        "/assets/init-ref-BqF48-7L.js",
+        "/assets/client-error-DejbHZY5.js",
+        "/assets/useProjectsOwnerContext-BHtCNx4L.js",
+        "/assets/useProjectRename-Cn_Q0otH.js",
+        "/assets/teamTemplates-75-Wfp8S.js",
+        "/assets/UpgradePlanDialogs-Bw1AeGr5.js",
+        "/assets/TextShimmer-Cir9cwIw.js",
+        "/assets/useApplications-CpFFoY2e.js",
+        "/assets/unpublish-project-BAL5M2Tx.js",
+        "/assets/ConfirmationDialog.client-m7C4YRcZ.js",
+        "/assets/version-history-YYGO1wbB.js",
+        "/assets/Sheet-Cj6W7Pou.js",
+        "/assets/subscription-03yzH5Cg.js",
+        "/assets/useInitializeUserStore-BSCVUwUQ.js",
+        "/assets/useApplicationOAuthError-D5IQKVmr.js"
+      ],
+      "css": [
+        "/assets/EmptyState-DhZFw4D6.css#",
+        "/assets/HomepageBackground-C6gt9QqX.css#"
+      ]
+    },
+    "routes/_chat._index": {
+      "id": "routes/_chat._index",
+      "parentId": "routes/_chat",
+      "index": true,
+      "hasAction": false,
+      "hasLoader": false,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat._index-BX9QaT14.js",
+      "imports": [
+        "/assets/react-vendor-DLuvH_9l.js",
+        "/assets/client-only-ClvFFS_S.js",
+        "/assets/Chat.client-CU0xzpJE.js",
+        "/assets/constants-B0YXr-_L.js",
+        "/assets/marketing-font-links-jTjny1ql.js",
+        "/assets/index--JlMkeIE.js",
+        "/assets/preload-helper-BajDbBSX.js",
+        "/assets/settings-DXA4oNCQ.js",
+        "/assets/logger-h7KxytX5.js",
+        "/assets/index-BdZPPtH1.js",
+        "/assets/analytics-BnQemNt5.js",
+        "/assets/app-version-qZ5G5fxs.js",
+        "/assets/sentry.client-BttvHczj.js",
+        "/assets/index-C90NQ4Sw.js",
+        "/assets/EmptyState-Dkqg0twX.js",
+        "/assets/bundle-mjs-5MOacnAK.js",
+        "/assets/Toast-BrLCqr9G.js",
+        "/assets/noops-TSSrUl-c.js",
+        "/assets/page-visibility-BC3ORuJ_.js",
+        "/assets/index-BoyeLSiR.js",
+        "/assets/index-RwkomEVb.js",
+        "/assets/ai-BNUqYxZS.js",
+        "/assets/util-DfKPFfRj.js",
+        "/assets/url-BKkbTrzF.js",
+        "/assets/index-BwBwXA76.js",
+        "/assets/lifecycle-events-uN7HTNsN.js",
+        "/assets/text_line_stream-DtdTslVH.js",
+        "/assets/path-C47uQrgn.js",
+        "/assets/workDir-C_ZwaHPE.js",
+        "/assets/store-BUkUzLv4.js",
+        "/assets/chat-hooks-h75p4JSP.js",
+        "/assets/index-CqvIVCYh.js",
+        "/assets/download-rUGbmDk0.js",
+        "/assets/retry-CWYgbSge.js",
+        "/assets/urls-QtpcKJeL.js",
+        "/assets/debounce-B4YXEPY3.js",
+        "/assets/plural-DHUPwgOU.js",
+        "/assets/artifacts-DxQBXx56.js",
+        "/assets/description-D7ub7pB_.js",
+        "/assets/unreachable-dJ0nIuQ4.js",
+        "/assets/ErrorBoundary-D6FoWnFH.js",
+        "/assets/index.esm-B2oPjXRv.js",
+        "/assets/Header-DDaiJoeU.js",
+        "/assets/login-BxRXex2I.js",
+        "/assets/HomepageBackground-GMJFoSX2.js",
+        "/assets/classNames-BM_Cwa33.js",
+        "/assets/LoadingDots-DZdyosYf.js",
+        "/assets/BoltLogoSimple-Cyjyn4c3.js",
+        "/assets/login-C1ATH-LA.js",
+        "/assets/registration-DU_0UmOi.js",
+        "/assets/cello-attribution-Drxeg672.js",
+        "/assets/theme-CL8mBOZN.js",
+        "/assets/organizations-CymIxhd9.js",
+        "/assets/plan-info-Dk5U61YQ.js",
+        "/assets/theme-CaxmedKW.js",
+        "/assets/domains-BPF-DPR-.js",
+        "/assets/domains-Daf0Ww9x.js",
+        "/assets/local-storage-D3fvnq3W.js",
+        "/assets/menu-3SGvuFbb.js",
+        "/assets/animationVariants-DWRCgRZB.js",
+        "/assets/easings-BOVV0Q1z.js",
+        "/assets/Link-Dzr2K7Gk.js",
+        "/assets/AccountDisplay-DgUtFHVl.js",
+        "/assets/ClippedTextTooltip-DkvAV3Ea.js",
+        "/assets/useQuery-DD5I-TgC.js",
+        "/assets/QueryClientProvider-1huJhNs_.js",
+        "/assets/query-Dh0soZXe.js",
+        "/assets/useMutation-RA7yxlWM.js",
+        "/assets/mutation-DKLZDgTz.js",
+        "/assets/proctor-CKzx0JYy.js",
+        "/assets/projects-CBjhVS9K.js",
+        "/assets/user-BZiWYP9_.js",
+        "/assets/github-branch-switch-9MV0BBiQ.js",
+        "/assets/Alert-zKTwMAJW.js",
+        "/assets/init-ref-BqF48-7L.js",
+        "/assets/withSpinner-DGE-K6ya.js",
+        "/assets/client-error-DejbHZY5.js",
+        "/assets/confetti-C1zws9lR.js",
+        "/assets/confetti.module-W9IyG_S9.js",
+        "/assets/openWithStackblitzAuth-BbTfjzx4.js",
+        "/assets/useProjectsOwnerContext-BHtCNx4L.js",
+        "/assets/useProjectRename-Cn_Q0otH.js",
+        "/assets/teamTemplates-75-Wfp8S.js",
+        "/assets/queryOptions-dfte2Pzq.js",
+        "/assets/mutationOptions-DuEc1oJu.js",
+        "/assets/site-protection-DK4eFFNL.js",
+        "/assets/teamPlans-DEjTM-Yf.js",
+        "/assets/team-CX-gifon.js",
+        "/assets/format-CZ3S6TW9.js",
+        "/assets/UpgradePlanDialogs-Bw1AeGr5.js",
+        "/assets/useFreeTrialVariant-omf54RZC.js",
+        "/assets/useFeatureFlags-DPW2t7D7.js",
+        "/assets/growthbook-Bv_mAtKD.js",
+        "/assets/formatDistance-CHj0AQ5u.js",
+        "/assets/TextShimmer-Cir9cwIw.js",
+        "/assets/agent-SDvmgqi2.js",
+        "/assets/useApplications-CpFFoY2e.js",
+        "/assets/unpublish-project-BAL5M2Tx.js",
+        "/assets/ConfirmationDialog.client-m7C4YRcZ.js",
+        "/assets/sites-BzgYvXms.js",
+        "/assets/version-history-YYGO1wbB.js",
+        "/assets/LazyLoadWrapper-3MwbltEc.js",
+        "/assets/index-DX6JlHDG.js",
+        "/assets/index-DZie5LRP.js",
+        "/assets/stripIndents-pFh2tRUP.js",
+        "/assets/Markdown-B3qZ55EE.js",
+        "/assets/index-CK3HtMYf.js",
+        "/assets/stripe-DT9T2lqZ.js",
+        "/assets/database-tabs-DvZimEH-.js",
+        "/assets/UpgradeLink-UUgmTnDv.js",
+        "/assets/SupabaseConfigurationDialog.client-Dk04KOFi.js",
+        "/assets/command-BZKtWeYY.js",
+        "/assets/tokens-stats-BWsF6vgl.js",
+        "/assets/formatDistanceToNow-At4ih0ly.js",
+        "/assets/constructNow-4SAbd7k3.js",
+        "/assets/parseISO-C7kZroAv.js",
+        "/assets/designSystemStepper-jWzg1wV9.js",
+        "/assets/useDesignSystemDraft-C3cRHaCy.js",
+        "/assets/AccountSelectMenu-Cvq5h1c8.js",
+        "/assets/DesignSources-DdnLXIq9.js",
+        "/assets/zod-YzW7efx1.js",
+        "/assets/index.esm-D4D2ZuAo.js",
+        "/assets/index-C6lG2Y1f.js",
+        "/assets/getDefaultOptions-CHMppWJV.js",
+        "/assets/TextArea-OqnvZUFQ.js",
+        "/assets/ProgressBar-Cxe-C01q.js",
+        "/assets/ActionMenu-06rb6gVL.js",
+        "/assets/MemberDescription-D3KTAW9g.js",
+        "/assets/useDesignSystems-DdKe6l9d.js",
+        "/assets/designSystems-CzzOxPkI.js",
+        "/assets/index-BQLwFoe3.js",
+        "/assets/Prompt-6CKhBZdn.js",
+        "/assets/scroll-overflow-mask-CR-CF_Vn.js",
+        "/assets/useV1AgentRetired-Cy_PdFnn.js",
+        "/assets/index-CTmBnokB.js",
+        "/assets/skill-frontmatter-BnHSo-P5.js",
+        "/assets/jszip.min-DPxytlQP.js",
+        "/assets/store-D5_eAXZn.js",
+        "/assets/selectors-CtVN86WP.js",
+        "/assets/Sheet-Cj6W7Pou.js",
+        "/assets/subscription-03yzH5Cg.js",
+        "/assets/useSelectedDesignSystem-DRUtJbV4.js",
+        "/assets/mcp-known-servers-DLjvjnNN.js",
+        "/assets/mcp-GoXawT8A.js",
+        "/assets/useEnsureSkillsLoaded-CmopPM04.js",
+        "/assets/persistentBanner-CLh_xZg9.js",
+        "/assets/import-figma-Ccs5rviz.js",
+        "/assets/figma-BikhTCgb.js",
+        "/assets/StripeLogo-BbA20jRm.js",
+        "/assets/DiscordSupportModal.client-D564EtKd.js",
+        "/assets/AgentSwitchDialog-BAzJxABx.js",
+        "/assets/utils-SVsGamB0.js",
+        "/assets/ProjectGridSkeleton-CeCa27Dv.js",
+        "/assets/compare-IkewsJlg-C8D1NgWi.js",
+        "/assets/SearchInput-CY2bXSNA.js",
+        "/assets/differenceInDays-BK4jjfx8.js",
+        "/assets/isYesterday-DzXc2nJj.js",
+        "/assets/addDays-D1Xmm9va.js",
+        "/assets/TransferProjectDialogContent-SWhPDv8y.js",
+        "/assets/netlify-DwNYFhP7.js",
+        "/assets/availableDomains-Bf4_cPjW.js",
+        "/assets/sso-BA0wtTBd.js",
+        "/assets/AllProjects-CxyJFXKe.js",
+        "/assets/FiltersBar-vrYUkenp.js",
+        "/assets/Pagination-DfuToD-N.js",
+        "/assets/RecentProjects-3uE8qSpj.js",
+        "/assets/useDashboardLayout-C0wUdRS9.js",
+        "/assets/cello-config-BXEYGcji.js",
+        "/assets/authFlowRoutes-0PvSSBdp.js",
+        "/assets/SiteFooter-CCCkBZGg.js",
+        "/assets/queryClient-BLaJ4JcK.js",
+        "/assets/infiniteQueryBehavior-CHv34KmE.js",
+        "/assets/csv-LY4so07N.js",
+        "/assets/usePaginatedData-C94WWb-A.js",
+        "/assets/sheetNavigation-B5Q5OQkb.js",
+        "/assets/command-rKp1hIfW.js",
+        "/assets/index-Ikn0f-II.js",
+        "/assets/chart-Dp7HhcDg.js",
+        "/assets/index-C18aH8A8.js",
+        "/assets/support-D1wuDiwg.js",
+        "/assets/organizationMembers-DvcYhgv8.js",
+        "/assets/organizations-CCVXy37u.js",
+        "/assets/breadcrumbs-Bk5fmBwL.js",
+        "/assets/mcp-oauth-listener-DlWOgWHM.js",
+        "/assets/index-C_s9gSTi.js",
+        "/assets/prepare-body-D3NVUpdg.js",
+        "/assets/serialize-messages-w9PyqkOE.js",
+        "/assets/usePaymentIntentStatusMessage-cgBbFuiY.js"
+      ],
+      "css": [
+        "/assets/Chat-DOI0NtPh.css#",
+        "/assets/EmptyState-DhZFw4D6.css#",
+        "/assets/HomepageBackground-C6gt9QqX.css#",
+        "/assets/Markdown-DOeOYkw8.css#",
+        "/assets/Prompt-ChEBFlnY.css#"
+      ]
+    }
+  },
+  "url": "/assets/manifest-c7a54926.js",
+  "version": "c7a54926"
+};
+  window.__reactRouterRouteModules = {"root":route0,"routes/login":route1};
+
+import("/assets/entry.client-_t-79gFM.js");</script></body></html><!--$?--><template id="B:0"></template><!--/$--><div hidden id="S:0"><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":-5},\"actionData\",\"errors\",\"root\",{\"_8\":-7,\"_9\":10,\"_11\":-5,\"_12\":13,\"_14\":15,\"_16\":17,\"_18\":19,\"_20\":19,\"_21\":22,\"_23\":24,\"_25\":26,\"_27\":28},\"routes/login\",\"banner\",\"growthbookPayload\",{\"_36\":37,\"_38\":39,\"_40\":41,\"_42\":43},\"user\",\"serverTime\",\"2026-08-19T18:49:29.644Z\",\"country\",\"NG\",\"cello\",{\"_29\":19,\"_30\":31,\"_32\":33,\"_34\":35},\"isMobileExperience\",false,\"sidebarCollapsed\",\"turnstileSiteKey\",\"0x4AAAAAABt_LacRZZp7J2A6\",\"swk\",\"ta1kDK49qdEDEfd8KYxI37mW0GPkLKn1\",\"gbk\",\"sdk-ye5YC6vB6I5SoRX\",\"ldk\",\"691f98ebed094f09c14ffbeb\",\"enabled\",\"configured\",true,\"scriptSrc\",\"https://assets.cello.so/app/latest/cello.js\",\"attributionScriptSrc\",\"https://assets.cello.so/attribution/latest/cello-attribution.js\",\"status\",200,\"features\",{\"_44\":45,\"_46\":47,\"_48\":49,\"_50\":51,\"_52\":53,\"_54\":55,\"_56\":57,\"_58\":59,\"_60\":61,\"_62\":63,\"_64\":65,\"_66\":67,\"_68\":69,\"_70\":71,\"_72\":73,\"_74\":75,\"_76\":77,\"_78\":79,\"_80\":81},\"experiments\",[],\"dateUpdated\",\"2026-08-18T18:10:43.639Z\",\"insta-teams\",{\"_82\":19},\"team-aware-switcher\",{\"_82\":19},\"plan-mode-enable\",{\"_82\":19},\"free-trial-popup\",{\"_82\":647},\"free-tier-min-messages-per-day\",{\"_82\":260,\"_84\":584},\"anthropic-model-provider\",{\"_82\":570,\"_84\":571},\"glm-5-1-provider\",{\"_82\":321},\"standard-model-routing\",{\"_82\":374,\"_84\":375},\"max-model-routing\",{\"_82\":336,\"_84\":337},\"harness\",{\"_82\":335},\"kimi-k2-6-provider\",{\"_82\":321},\"glm-5-2-provider\",{\"_82\":321,\"_84\":322},\"google_one_tap\",{\"_82\":31},\"send-button-exp\",{\"_82\":19},\"retention-coupon\",{\"_82\":219,\"_84\":220},\"gateway-route-limits\",{\"_82\":131},\"agent-activity\",{\"_82\":19,\"_84\":94},\"retire-v1-agent\",{\"_82\":19,\"_84\":91},\"multimodal-failback-model\",{\"_82\":83,\"_84\":85},\"defaultValue\",\"claude-sonnet-4-6\",\"rules\",[86],{\"_87\":88,\"_89\":90},\"id\",\"fr_msdu2ktp\",\"force\",\"gpt-5.6-luna\",[92],{\"_87\":93,\"_89\":31},\"fr_msdl4qvv\",[95,96],{\"_87\":101,\"_98\":102,\"_103\":104,\"_105\":87,\"_106\":107,\"_108\":109,\"_110\":107,\"_111\":112,\"_113\":114,\"_115\":116,\"_117\":118,\"_119\":120},{\"_87\":97,\"_98\":99,\"_89\":31},\"fr_mrxejxl3\",\"condition\",{\"_100\":31},\"internal\",\"fr_19g6mmrumev5o\",{\"_126\":19,\"_127\":128},\"coverage\",1,\"hashAttribute\",\"bucketVersion\",2,\"seed\",\"d531ee26-396d-4c26-8cc1-f2fe6635fe19\",\"hashVersion\",\"variations\",[19,31],\"weights\",[124,125],\"key\",\"agent-activity-ui\",\"meta\",[121,122],\"phase\",\"1\",{\"_115\":123},{\"_115\":120},\"0\",0.9,0.1,\"isPaid\",\"createdAt\",{\"_129\":130},\"$gt\",\"2026-07-27T00:00\",{\"_132\":133,\"_134\":135},\"mode\",\"enforce\",\"routes\",{\"_136\":137,\"_138\":139,\"_140\":141,\"_142\":143,\"_144\":145,\"_146\":147,\"_148\":149,\"_150\":151,\"_152\":153,\"_154\":155,\"_156\":157,\"_158\":159,\"_160\":161,\"_162\":163,\"_164\":165,\"_166\":167,\"_168\":169,\"_170\":171,\"_172\":173,\"_174\":175,\"_176\":177,\"_178\":179,\"_180\":181,\"_182\":183,\"_184\":185,\"_186\":187,\"_188\":189,\"_190\":191,\"_192\":193,\"_194\":195,\"_196\":197,\"_198\":199},\"baseten-dedicated/glm-5.2\",{\"_202\":216,\"_200\":201,\"_217\":218},\"azure-foundry-oss/glm-5.2\",{\"_202\":215,\"_200\":201},\"azure-foundry-claude/claude-opus-4-6\",{\"_202\":214,\"_200\":201},\"baseten-mapi/glm-5.2\",{\"_202\":213,\"_200\":201},\"bedrock/gpt-5.6-luna\",{\"_202\":212,\"_200\":201},\"azure-foundry-claude/claude-sonnet-4-6\",{\"_202\":211,\"_200\":201},\"azure-foundry-claude/claude-opus-5\",{\"_202\":205,\"_200\":201},\"bedrock/claude-opus-4-6\",{\"_200\":201},\"azure-foundry-claude/claude-opus-4-7\",{\"_202\":210,\"_200\":201},\"azure-foundry-claude/claude-opus-4-8\",{\"_202\":209,\"_200\":201},\"bedrock/claude-sonnet-4-6\",{\"_200\":201},\"bedrock/gpt-5.6-terra\",{\"_202\":208,\"_200\":201},\"bedrock/claude-opus-5\",{\"_200\":201},\"bedrock/gpt-5.6-sol\",{\"_202\":208,\"_200\":201},\"anthropic/claude-fable-5\",{\"_200\":201},\"anthropic/claude-sonnet-4-6\",{\"_200\":201},\"bedrock/claude-opus-4-7\",{\"_200\":201},\"bedrock/claude-opus-4-8\",{\"_200\":201},\"azure-foundry-claude/claude-fable-5\",{\"_202\":207,\"_200\":201},\"bedrock/claude-fable-5\",{\"_202\":205,\"_206\":31,\"_200\":201},\"anthropic/claude-opus-4-6\",{\"_200\":201},\"anthropic/claude-haiku-4-5\",{\"_200\":201},\"openai/gpt-5.6-luna\",{\"_200\":201},\"baseten-mapi/kimi-k3\",{\"_202\":203,\"_200\":204},\"bedrock/claude-sonnet-5\",{\"_200\":201},\"bedrock/gpt-5.5\",{\"_200\":201},\"azure-foundry-claude/claude-haiku-4-5\",{\"_200\":201},\"anthropic/claude-opus-4-8\",{\"_200\":201},\"anthropic/claude-sonnet-5\",{\"_200\":201},\"anthropic/claude-opus-5\",{\"_200\":201},\"bedrock/claude-haiku-4-5\",{\"_200\":201},\"baseten-mapi/kimi-k2.7\",{\"_200\":201},\"streamGapTimeoutMs\",90000,\"itpm\",9000000,300000,9500000,\"disabled\",1899000,19000000,18999000,15199000,23749000,47500000,3000000,9499000,30000000,100000000,\"firstByteTimeoutMs\",18000,{},[221,222],{\"_87\":280,\"_98\":281,\"_103\":104,\"_105\":87,\"_106\":104,\"_108\":282,\"_110\":107,\"_111\":283,\"_113\":284,\"_115\":285,\"_117\":286,\"_119\":123},{\"_87\":223,\"_98\":224,\"_103\":104,\"_105\":87,\"_106\":104,\"_108\":225,\"_110\":107,\"_111\":226,\"_113\":227,\"_115\":228,\"_117\":229,\"_119\":123},\"fr_19g6qmroxhvqj\",{\"_263\":264,\"_265\":266},\"dee60c23-8e9e-47f1-89ed-002cb94a8842\",[239,240,241,242,243],[238,238,238,238,238],\"cancellation-save-flow---pro-50-\",[230,231,232,233,234],{\"_115\":123},{\"_115\":120},{\"_115\":237},{\"_115\":236},{\"_115\":235},\"4\",\"3\",\"2\",0.2,{},{\"_244\":261,\"_246\":262,\"_248\":256,\"_250\":-5,\"_251\":259,\"_253\":260},{\"_244\":257,\"_246\":258,\"_248\":249,\"_250\":-5,\"_251\":259,\"_253\":260},{\"_244\":254,\"_246\":255,\"_248\":256,\"_250\":-5,\"_251\":252,\"_253\":-5},{\"_244\":245,\"_246\":247,\"_248\":249,\"_250\":-5,\"_251\":252,\"_253\":-5},\"coupon_id\",\"XhuX5u2E\",\"name\",\"33% off for 1 month\",\"percent_off\",33,\"amount_off\",\"duration\",\"once\",\"duration_in_months\",\"C0QNwnHJ\",\"50% off for 1 month\",50,\"DKuQ9DNy\",\"33% off for 3 months\",\"repeating\",3,\"lIpeHL6s\",\"50% off for 3 months\",\"tier\",{\"_267\":268},\"interval\",\"monthly\",\"$in\",[107,260,269,270,271,272,273,274,275,276,277,278,279],4,5,6,7,8,9,10,11,12,13,14,\"fr_19g6rmroxhp6r\",{\"_263\":104,\"_265\":266},\"2055f8c6-38b2-4cba-8c08-6a591c31de17\",[297,298,299,300,301,302,303],[296,296,296,296,296,296,296],\"cancellation-save-flow---pro-25\",[287,288,289,290,291,292,293],{\"_115\":123},{\"_115\":120},{\"_115\":237},{\"_115\":236},{\"_115\":235},{\"_115\":295},{\"_115\":294},\"6\",\"5\",0.14285714285714285,{},{\"_244\":319,\"_246\":320,\"_248\":-5,\"_250\":316,\"_251\":259,\"_253\":260},{\"_244\":317,\"_246\":318,\"_248\":-5,\"_250\":313,\"_251\":259,\"_253\":260},{\"_244\":314,\"_246\":315,\"_248\":-5,\"_250\":316,\"_251\":252,\"_253\":-5},{\"_244\":311,\"_246\":312,\"_248\":-5,\"_250\":313,\"_251\":252,\"_253\":-5},{\"_244\":308,\"_246\":309,\"_248\":310,\"_250\":-5,\"_251\":252,\"_253\":-5},{\"_244\":304,\"_246\":305,\"_248\":-5,\"_250\":306,\"_251\":307,\"_253\":-5},\"81No41IJ\",\"$9 Lite plan\",1600,\"forever\",\"UyfJr6Pl\",\"30-day pause\",100,\"3GAG19Cm\",\"$15 off for 1 month\",1500,\"uveycV0z\",\"$10 off for 1 month\",1000,\"CdP3CQfi\",\"$15 off for 3 months\",\"fMcAcvSX\",\"$10 off for 3 months\",\"baseten\",[323],{\"_87\":324,\"_103\":104,\"_105\":325,\"_108\":326,\"_110\":107,\"_111\":327,\"_113\":328,\"_115\":66,\"_117\":329,\"_119\":123},\"fr_mrupy094\",\"email\",\"ac26aa9d-fd12-46a7-99c2-f563139e92ec\",[321,334],[332,333],[330,331],{\"_115\":123},{\"_115\":120},0.68,0.32,\"foundry\",\"v3\",{\"_366\":373},[338],{\"_87\":339,\"_98\":340,\"_103\":104,\"_105\":87,\"_106\":279,\"_108\":341,\"_110\":107,\"_111\":342,\"_113\":343,\"_115\":344,\"_117\":345,\"_119\":346},\"fr_19g6smq178k71\",{\"_126\":31},\"4985e1e1-8781-4b79-bf87-f68fd4f1acd5\",[358,359,360,361,362,363,364,365],[356,125,125,357,357,357,357,357],\"max-agent-underlying-model\",[347,348,349,350,351,352,353,354],\"15\",{\"_115\":123},{\"_115\":120},{\"_115\":237},{\"_115\":236},{\"_115\":235},{\"_115\":295},{\"_115\":294},{\"_115\":355},\"7\",0.8,0,{\"_366\":373},{\"_366\":372},{\"_366\":371},{\"_366\":370},{\"_366\":369},{\"_366\":368},{\"_366\":90},{\"_366\":367},\"default\",\"moonshotai/Kimi-K3\",\"gpt-5.6-terra\",\"gpt-5.6-sol\",\"claude-fable-5\",\"claude-opus-4-8\",\"claude-opus-4-7\",\"claude-opus-4-6\",{\"_366\":403},[376,377,378],{\"_87\":524,\"_98\":525,\"_103\":104,\"_105\":87,\"_106\":104,\"_108\":526,\"_110\":107,\"_111\":527,\"_113\":528,\"_115\":529,\"_117\":530,\"_119\":237},{\"_87\":447,\"_98\":448,\"_103\":104,\"_105\":87,\"_108\":449,\"_110\":107,\"_111\":450,\"_113\":451,\"_115\":452,\"_117\":453,\"_119\":120},{\"_87\":379,\"_98\":380,\"_103\":104,\"_105\":87,\"_106\":107,\"_381\":104,\"_108\":382,\"_110\":107,\"_111\":383,\"_113\":384,\"_115\":385,\"_117\":386,\"_119\":237},\"fr_19g6mmseyueih\",{\"_405\":406},\"minBucketVersion\",\"eb9d4995-f8fe-48ba-a2e4-76e1fc5222c7\",[396,397,398,399,400,401],[394,394,395,357,357,357],\"free-users_models-limits_tier-3-countries-2\",[387,388,389,390,391,392],{\"_115\":123},{\"_115\":355},{\"_115\":393},{\"_115\":237},{\"_115\":235},{\"_115\":120},\"8\",0.3333,0.3334,{\"_366\":403},{\"_366\":403},{\"_366\":403},{\"_366\":404,\"_402\":403},{\"_366\":404,\"_402\":403},{\"_366\":83,\"_402\":403},\"followup\",\"zai-org/GLM-5.2\",\"claude-sonnet-5\",\"$and\",[407,408],{\"_126\":19,\"_127\":444},{\"_409\":410},\"$or\",[411,412],{\"_14\":428},{\"_14\":413},{\"_267\":414},[415,416,417,418,419,420,421,422,423,424,425,426,427],\"IS\",\"PR\",\"CY\",\"MT\",\"SI\",\"LU\",\"RE\",\"MV\",\"PY\",\"BA\",\"PA\",\"GN\",\"MU\",{\"_267\":429},[430,431,432,433,434,435,436,437,15,438,439,440,441,442,443],\"JO\",\"HK\",\"SG\",\"MA\",\"PH\",\"UG\",\"CN\",\"KE\",\"VN\",\"EG\",\"IN\",\"ID\",\"PK\",\"BD\",{\"_445\":446},\"$gte\",\"2026-08-11T00:00\",\"fr_19g6mmseyzwo2\",{\"_405\":469},\"a640ec35-d769-4b1b-b351-280ba4d042a8\",[463,464,465,466,467,468],[460,461,461,461,461,462],\"free-users_models-limits_tier-2-countries-2\",[454,455,456,457,458,459],{\"_115\":123},{\"_115\":120},{\"_115\":237},{\"_115\":235},{\"_115\":355},{\"_115\":393},0.37,0.15,0.03,{\"_366\":403},{\"_366\":83,\"_402\":403},{\"_366\":404,\"_402\":403},{\"_366\":404,\"_402\":403},{\"_366\":403},{\"_366\":90,\"_402\":403},[470,471],{\"_126\":19,\"_127\":523},{\"_14\":472},{\"_267\":473},[474,475,476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519,520,521,522],\"UY\",\"RO\",\"JP\",\"HR\",\"CR\",\"AE\",\"EE\",\"KR\",\"KH\",\"KW\",\"SA\",\"XK\",\"NL\",\"RS\",\"DE\",\"GR\",\"PL\",\"CL\",\"ES\",\"DO\",\"FI\",\"QA\",\"LT\",\"JM\",\"PT\",\"TR\",\"IT\",\"TH\",\"LV\",\"MX\",\"OM\",\"GE\",\"UA\",\"TW\",\"ZA\",\"SN\",\"MY\",\"AR\",\"CD\",\"BH\",\"CI\",\"AM\",\"GT\",\"KZ\",\"EC\",\"TZ\",\"BR\",\"CO\",\"LB\",{\"_445\":446},\"fr_19g6nmsevj8j8\",{\"_405\":546},\"008574ec-2c47-4234-8554-7a72fb571837\",[539,540,541,542,543,544,545],[333,357,333,357,357,538,333],\"free-users_models-limits_tier-1-countries\",[531,532,533,534,535,536,537],{\"_115\":123},{\"_115\":120},{\"_115\":237},{\"_115\":235},{\"_115\":355},{\"_115\":295},{\"_115\":294},0.04,{\"_366\":403},{\"_366\":83,\"_402\":403},{\"_366\":404,\"_402\":403},{\"_366\":404,\"_402\":403},{\"_366\":403},{\"_366\":90,\"_402\":403},{\"_366\":371,\"_402\":403},[547,548],{\"_126\":19,\"_127\":569},{\"_14\":549},{\"_267\":550},[551,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568],\"NO\",\"CH\",\"AU\",\"US\",\"NZ\",\"DK\",\"BE\",\"GB\",\"CA\",\"AT\",\"FR\",\"SE\",\"IE\",\"HU\",\"SK\",\"IL\",\"CZ\",\"BG\",{\"_445\":446},\"anthropic\",[572],{\"_87\":573,\"_103\":104,\"_105\":325,\"_106\":279,\"_108\":574,\"_110\":107,\"_111\":575,\"_113\":576,\"_115\":54,\"_117\":577,\"_119\":120},\"fr_19g6rmpd0xd9h\",\"bf537307-af95-443f-9ebb-414bb125a22b\",[570,583,334],[357,581,582],[578,579,580],{\"_115\":123},{\"_115\":120},{\"_115\":237},0.55,0.45,\"bedrock\",[585,586,587,588],{\"_87\":629,\"_98\":630,\"_103\":104,\"_105\":87,\"_106\":104,\"_108\":526,\"_110\":107,\"_111\":631,\"_113\":632,\"_115\":529,\"_117\":633,\"_119\":237},{\"_87\":612,\"_98\":613,\"_103\":104,\"_105\":87,\"_108\":449,\"_110\":107,\"_111\":614,\"_113\":615,\"_115\":452,\"_117\":616,\"_119\":120},{\"_87\":590,\"_98\":591,\"_103\":104,\"_105\":87,\"_106\":107,\"_381\":104,\"_108\":382,\"_110\":107,\"_111\":592,\"_113\":593,\"_115\":385,\"_117\":594,\"_119\":237},{\"_87\":589,\"_89\":260},\"fr_mpx0zzuq\",\"fr_19g6mmseyuxj6\",{\"_405\":601},[260,107,104,104,107,260],[394,394,395,357,357,357],[595,596,597,598,599,600],{\"_115\":123},{\"_115\":355},{\"_115\":393},{\"_115\":237},{\"_115\":235},{\"_115\":120},[602,603],{\"_126\":19,\"_127\":611},{\"_409\":604},[605,606],{\"_14\":609},{\"_14\":607},{\"_267\":608},[415,416,417,418,419,420,421,422,423,424,425,426,427],{\"_267\":610},[430,431,432,433,434,435,436,437,15,438,439,440,441,442,443],{\"_445\":446},\"fr_19g6mmsez0jw3\",{\"_405\":623},[260,260,260,107,107,260],[460,461,461,461,461,462],[617,618,619,620,621,622],{\"_115\":123},{\"_115\":120},{\"_115\":237},{\"_115\":235},{\"_115\":355},{\"_115\":393},[624,625],{\"_126\":19,\"_127\":628},{\"_14\":626},{\"_267\":627},[474,475,476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519,520,521,522],{\"_445\":446},\"fr_19g6mmsevjshg\",{\"_405\":641},[260,260,260,107,107,260,260],[333,357,333,357,357,538,333],[634,635,636,637,638,639,640],{\"_115\":123},{\"_115\":120},{\"_115\":237},{\"_115\":235},{\"_115\":355},{\"_115\":295},{\"_115\":294},[642,643],{\"_126\":19,\"_127\":646},{\"_14\":644},{\"_267\":645},[551,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568],{\"_445\":446},\"OFF\"]\n");</script><!--$?--><template id="B:1"></template><!--/$--></div><script>function $RC(a,b){a=document.getElementById(a);b=document.getElementById(b);b.parentNode.removeChild(b);if(a){a=a.previousSibling;var f=a.parentNode,c=a.nextSibling,e=0;do{if(c&&8===c.nodeType){var d=c.data;if("/$"===d)if(0===e)break;else e--;else"$"!==d&&"$?"!==d&&"$!"!==d||e++}d=c.nextSibling;f.removeChild(c);c=d}while(c);for(;b.firstChild;)f.insertBefore(b.firstChild,c);a.data="$";a._reactRetry&&a._reactRetry()}};$RC("B:0","S:0")</script><div hidden id="S:1"><script>window.__reactRouterContext.streamController.close();</script></div><script>$RC("B:1","S:1")</script>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onyiobazi Aquah | Economist. Researcher. Builder.</title>
+    <meta name="description" content="An ambitious economist and interdisciplinary professional exploring evidence and innovation.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#F9F8F6',
+                            text: '#1C1C1C',
+                            muted: '#5A5A5A',
+                            accent: '#C5A059',
+                            accentHover: '#B08D46',
+                            border: '#E5E5E5'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Fraunces', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: theme('colors.brand.bg');
+            color: theme('colors.brand.text');
+            font-family: theme('fontFamily.sans');
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: theme('fontFamily.sans');
+        }
+        .serif-heading {
+            font-family: theme('fontFamily.serif');
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: theme('colors.brand.accent');
+        }
+        .section-divider {
+            border-top: 1px solid theme('colors.brand.border');
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border py-4 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold tracking-tight text-brand-text">Onyiobazi.</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-brand-muted">
+                <a href="#home" class="nav-link text-brand-text">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#ventures" class="nav-link">Ventures</a>
+                <a href="#writing" class="nav-link">Writing</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="md:hidden text-brand-text text-2xl focus:outline-none" id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-brand-bg absolute w-full border-b border-brand-border" id="mobile-menu">
+            <div class="flex flex-col px-6 py-4 space-y-4 text-sm font-medium text-brand-muted">
+                <a href="#home" class="nav-link mobile-link text-brand-text" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Home</a>
+                <a href="#about" class="nav-link mobile-link" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">About</a>
+                <a href="#work" class="nav-link mobile-link" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Work</a>
+                <a href="#ventures" class="nav-link mobile-link" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Ventures</a>
+                <a href="#writing" class="nav-link mobile-link" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Writing</a>
+                <a href="#experience" class="nav-link mobile-link" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Experience</a>
+                <a href="#contact" class="nav-link mobile-link" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Contact</a>
+                <div class="flex space-x-4 pt-4 border-t border-brand-border">
+                    <a href="mailto:onyioaquah@gmail.com" class="text-brand-muted hover:text-brand-accent transition"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="https://x.com/Onyiobaziaquah" target="_blank" class="text-brand-muted hover:text-brand-accent transition"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://www.instagram.com/onyi_aquah/?next=%2F" target="_blank" class="text-brand-muted hover:text-brand-accent transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/onyiobazi.aquah.2025" target="_blank" class="text-brand-muted hover:text-brand-accent transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://substack.com/@chroniclesofonyiobazi" target="_blank" class="text-brand-muted hover:text-brand-accent transition"><i class="fa-solid fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24">
+        
+        <!-- Hero Section -->
+        <section id="home" class="min-h-[85vh] flex flex-col justify-center max-w-4xl mx-auto px-6 py-20">
+            <div class="flex flex-col items-center text-center mb-12">
+                <!-- Circular Portrait -->
+                <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden mb-8 border border-brand-border shadow-sm">
+                    <img src="images/onyi.jpg" alt="Onyiobazi Aquah" class="w-full h-full object-cover bg-gray-200" onerror="this.src='https://ui-avatars.com/api/?name=Onyiobazi+Aquah&background=E5E5E5&color=1C1C1C&size=200&font-size=0.33'">
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 text-brand-text uppercase">Onyiobazi Aquah</h1>
+                <h2 class="text-xl md:text-2xl font-medium text-brand-muted mb-8 serif-heading italic">Economist. Researcher. Builder.</h2>
+                <p class="text-lg md:text-xl text-brand-muted leading-relaxed max-w-3xl mx-auto mb-10">
+                    I work at the intersection of economics, research, data, technology, and entrepreneurship, exploring how evidence and innovation can be used to understand complex problems and build practical solutions.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 mb-8">
+                    <a href="#work" class="bg-brand-text text-white px-8 py-3 rounded-md font-medium hover:bg-black transition-colors w-full sm:w-auto">Explore My Work</a>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="flex space-x-6 text-xl mt-4">
+                    <a href="mailto:onyioaquah@gmail.com" class="text-brand-muted hover:text-brand-accent transition" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="https://x.com/Onyiobaziaquah" target="_blank" class="text-brand-muted hover:text-brand-accent transition" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://www.instagram.com/onyi_aquah/?next=%2F" target="_blank" class="text-brand-muted hover:text-brand-accent transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/onyiobazi.aquah.2025" target="_blank" class="text-brand-muted hover:text-brand-accent transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://substack.com/@chroniclesofonyiobazi" target="_blank" class="text-brand-muted hover:text-brand-accent transition" aria-label="Substack"><i class="fa-solid fa-bookmark"></i></a>
+                </div>
+            </div>
+
+            <!-- Currently Exploring -->
+            <div class="mt-12 text-center">
+                <h3 class="text-sm font-semibold tracking-widest uppercase text-brand-muted mb-8">Currently Exploring</h3>
+                <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 max-w-3xl mx-auto text-brand-text font-medium">
+                    <span class="hover:text-brand-accent transition cursor-default">Development Economics</span>
+                    <span class="hover:text-brand-accent transition cursor-default">Data Science & Analytics</span>
+                    <span class="hover:text-brand-accent transition cursor-default">Economic Research</span>
+                    <span class="hover:text-brand-accent transition cursor-default">AI & Technology</span>
+                    <span class="hover:text-brand-accent transition cursor-default">Digital Development</span>
+                    <span class="hover:text-brand-accent transition cursor-default">Entrepreneurship & Innovation</span>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider max-w-6xl mx-auto">
+
+        <!-- About Section -->
+        <section id="about" class="py-24 max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 serif-heading">About</h2>
+            <div class="prose prose-lg text-brand-text space-y-6">
+                <p>
+                    I have a background in Economics and am developing an interdisciplinary career across economics, research, data, technology, operations, product development, and entrepreneurship.
+                </p>
+                <p>
+                    My work is driven by curiosity, continuous learning, and evidence-based thinking. I am passionate about understanding how economics, data, and technology can work together to address real-world challenges and build practical solutions.
+                </p>
+            </div>
+        </section>
+
+        <hr class="section-divider max-w-6xl mx-auto">
+
+        <!-- Work Section -->
+        <section id="work" class="py-24 max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 serif-heading">Selected Work</h2>
+            
+            <div class="space-y-16">
+                
+                <!-- Category 1 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6 text-brand-muted uppercase tracking-wider text-sm">Data & Analytics</h3>
+                    <div class="border-t border-brand-border py-6">
+                        <h4 class="text-2xl font-bold mb-2">Youth Unemployment in Nigeria</h4>
+                        <p class="text-sm text-brand-muted mb-4 uppercase tracking-wide">Data Project</p>
+                        <p class="text-brand-text mb-4">An analytical deep dive into youth unemployment trends, exploring evidence-based solutions and policy implications using data science techniques.</p>
+                        <a href="#" class="text-brand-accent hover:text-brand-accentHover font-medium inline-flex items-center">View Project <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6 text-brand-muted uppercase tracking-wider text-sm">Operations & Product</h3>
+                    <div class="border-t border-brand-border py-6">
+                        <h4 class="text-2xl font-bold mb-2">Analytic Sages</h4>
+                        <p class="text-sm text-brand-muted mb-4 uppercase tracking-wide">Head of Operations (Aug 2025 – May 2026)</p>
+                        <p class="text-brand-text">Led operations across multiple cohorts, resulting in successful graduation of Python and SQL learners, alongside coordinating blockchain workshops across regions.</p>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6 text-brand-muted uppercase tracking-wider text-sm">Community & Leadership</h3>
+                    <div class="border-t border-brand-border py-6">
+                        <h4 class="text-2xl font-bold mb-2">Data Science Nigeria</h4>
+                        <p class="text-sm text-brand-muted mb-4 uppercase tracking-wide">Calabar City Ambassador</p>
+                        <p class="text-brand-text">Driving community engagement, organizing tech and data events, and fostering AI literacy and digital skills among youth in Calabar.</p>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6 text-brand-muted uppercase tracking-wider text-sm">Research & Economics</h3>
+                    <div class="border-t border-brand-border py-6">
+                        <h4 class="text-2xl font-bold mb-2">Field Research & Data Annotation</h4>
+                        <p class="text-sm text-brand-muted mb-4 uppercase tracking-wide">Data Analyst Intern at PSP Analytics</p>
+                        <p class="text-brand-text">Contributed to research efforts by analyzing field data and performing rigorous data annotation to support economic insights.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="section-divider max-w-6xl mx-auto">
+
+        <!-- Ventures Section -->
+        <section id="ventures" class="py-24 max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 serif-heading">Ventures & Initiatives</h2>
+            <div class="space-y-12">
+                <!-- Venture 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-1">
+                        <h3 class="text-2xl font-bold text-brand-text">CLATS</h3>
+                        <p class="text-brand-muted font-medium mt-1">Founder</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="text-brand-text mb-4">
+                            A future-ready learning platform for children and teenagers. CLATS helps young learners build the technology, creative, problem-solving, human and global skills they need to understand, create and thrive in a changing world. Through age-based learning pathways, gamified missions and real-world challenges, learners don't just learn skills, they put them into practice. The platform is designed to grow with the child learner.
+                        </p>
+                        <a href="https://app.clats.org/" target="_blank" class="text-brand-accent hover:text-brand-accentHover font-medium inline-flex items-center">Visit platform <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                    </div>
+                </div>
+
+                <div class="border-t border-brand-border"></div>
+
+                <!-- Venture 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-1">
+                        <h3 class="text-2xl font-bold text-brand-text">EcoShield</h3>
+                        <p class="text-brand-muted font-medium mt-1">Founder / Project Lead</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="text-brand-text">
+                            A technology-driven climate and disaster resilience initiative focused on using data and AI to support waste, weather, and resilience-related challenges.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider max-w-6xl mx-auto">
+
+        <!-- Writing Section -->
+        <section id="writing" class="py-24 max-w-4xl mx-auto px-6">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-2 serif-heading">The Economist's Notebook</h2>
+                <p class="text-brand-muted text-lg">Ideas, questions, and reflections on economics, development, technology, research, and building.</p>
+            </div>
+            
+            <div class="space-y-10">
+                <!-- Article Placeholder -->
+                <article class="group">
+                    <div class="flex flex-col md:flex-row md:items-baseline md:justify-between mb-2">
+                        <h3 class="text-2xl font-bold text-brand-text group-hover:text-brand-accent transition-colors"><a href="https://substack.com/@chroniclesofonyiobazi" target="_blank">The Intersection of Economics and AI</a></h3>
+                        <span class="text-sm text-brand-muted md:ml-4 whitespace-nowrap mt-2 md:mt-0">Aug 2026</span>
+                    </div>
+                    <p class="text-sm text-brand-accent font-medium mb-3 uppercase tracking-wide">Technology & Development</p>
+                    <p class="text-brand-text mb-4">An exploration of how artificial intelligence is reshaping economic development models and creating new pathways for growth in emerging markets.</p>
+                    <a href="https://substack.com/@chroniclesofonyiobazi" target="_blank" class="text-brand-muted hover:text-brand-accent text-sm font-medium transition-colors">Read More</a>
+                </article>
+
+                <div class="border-t border-brand-border"></div>
+
+                <article class="group">
+                    <div class="flex flex-col md:flex-row md:items-baseline md:justify-between mb-2">
+                        <h3 class="text-2xl font-bold text-brand-text group-hover:text-brand-accent transition-colors"><a href="https://substack.com/@chroniclesofonyiobazi" target="_blank">Building for Resilience</a></h3>
+                        <span class="text-sm text-brand-muted md:ml-4 whitespace-nowrap mt-2 md:mt-0">Jul 2026</span>
+                    </div>
+                    <p class="text-sm text-brand-accent font-medium mb-3 uppercase tracking-wide">Entrepreneurship</p>
+                    <p class="text-brand-text mb-4">Lessons learned from launching EcoShield and the role of localized data in addressing climate-related challenges.</p>
+                    <a href="https://substack.com/@chroniclesofonyiobazi" target="_blank" class="text-brand-muted hover:text-brand-accent text-sm font-medium transition-colors">Read More</a>
+                </article>
+            </div>
+            <div class="mt-10">
+                <a href="https://substack.com/@chroniclesofonyiobazi" target="_blank" class="bg-transparent border border-brand-text text-brand-text px-6 py-2 rounded-md font-medium hover:bg-brand-text hover:text-white transition-colors inline-block">Read all on Substack</a>
+            </div>
+        </section>
+
+        <hr class="section-divider max-w-6xl mx-auto">
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-24 max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 serif-heading">Experience & Education</h2>
+            
+            <div class="mb-16">
+                <h3 class="text-xl font-bold mb-8 uppercase tracking-wider text-brand-muted text-sm border-b border-brand-border pb-2">Professional Timeline</h3>
+                
+                <div class="space-y-8">
+                    <div class="border-l border-brand-border pl-6 relative">
+                        <div class="absolute w-2 h-2 bg-brand-accent rounded-full -left-[4px] top-2"></div>
+                        <h4 class="text-xl font-bold">Head of Operations</h4>
+                        <p class="text-brand-muted font-medium">Analytic Sages &bull; Aug 2025 &ndash; May 2026</p>
+                        <p class="mt-3 text-brand-text">Led operations across multiple cohorts. Successfully managed Python and SQL cohorts (120+ registrations, 20+ certificate earners in Cohort 6). Coordinated blockchain workshops in Calabar, Warri, and Rwanda.</p>
+                    </div>
+
+                    <div class="border-l border-brand-border pl-6 relative">
+                        <div class="absolute w-2 h-2 bg-brand-accent rounded-full -left-[4px] top-2"></div>
+                        <h4 class="text-xl font-bold">Data Analyst Intern</h4>
+                        <p class="text-brand-muted font-medium">PSP Analytics, Calabar &bull; Sep 2024 &ndash; Mar 2025</p>
+                        <p class="mt-3 text-brand-text">Contributed to research efforts by analyzing field data and performing rigorous data annotation to support economic insights.</p>
+                    </div>
+                    
+                    <div class="border-l border-brand-border pl-6 relative">
+                        <div class="absolute w-2 h-2 bg-brand-accent rounded-full -left-[4px] top-2"></div>
+                        <h4 class="text-xl font-bold">Calabar City Ambassador</h4>
+                        <p class="text-brand-muted font-medium">Data Science Nigeria</p>
+                        <p class="mt-3 text-brand-text">Driving community engagement, organizing tech events, and fostering AI literacy.</p>
+                    </div>
+
+                    <div class="border-l border-brand-border pl-6 relative">
+                        <div class="absolute w-2 h-2 bg-brand-accent rounded-full -left-[4px] top-2"></div>
+                        <h4 class="text-xl font-bold">Volunteer Roles</h4>
+                        <p class="text-brand-muted font-medium">Dear Founder &bull; Impact Tribe</p>
+                        <p class="mt-3 text-brand-text">Researched and wrote founder-focused newsletters for Dear Founder. Participated in the DreamAgain Outreach for street-involved children with Impact Tribe.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6 uppercase tracking-wider text-brand-muted text-sm border-b border-brand-border pb-2">Education</h3>
+                    <div class="mb-6">
+                        <h4 class="font-bold text-lg">B.Sc. Economics</h4>
+                        <p class="text-brand-muted">University of Calabar, Nigeria</p>
+                        <p class="text-sm text-brand-muted mt-1">Jan 2021 &ndash; Sep 2025</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 uppercase tracking-wider text-brand-muted text-sm border-b border-brand-border pb-2">Professional Development</h3>
+                    <ul class="space-y-4">
+                        <li>
+                            <h4 class="font-bold">IGC-G²LM|LIC Online Development Economics Course</h4>
+                        </li>
+                        <li>
+                            <h4 class="font-bold">Aspire Institute Leadership Programme</h4>
+                            <p class="text-brand-muted text-sm">Cohort 5 (Completed) &bull; <a href="#" class="text-brand-accent hover:underline">View certificate</a></p>
+                        </li>
+                        <li>
+                            <h4 class="font-bold">Microsoft AI-900</h4>
+                            <p class="text-brand-muted text-sm">Completed &bull; <a href="#" class="text-brand-accent hover:underline">View certificate</a></p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16">
+                <h3 class="text-xl font-bold mb-6 uppercase tracking-wider text-brand-muted text-sm border-b border-brand-border pb-2">Selected Highlights</h3>
+                <ul class="list-disc list-inside space-y-2 text-brand-text">
+                    <li>Aspire AI Hackathon &mdash; Winner (2nd place Aspire &times; CAYU AI Hackathon for AI for Social Impact) <a href="#" class="text-brand-accent hover:underline text-sm ml-2">View certificate</a></li>
+                    <li>Founder of CLATS and EcoShield</li>
+                    <li>Calabar City Ambassador for Data Science Nigeria</li>
+                    <li>Successful cohort outcomes as Head of Operations at Analytic Sages</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section class="py-24 bg-white px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-8 serif-heading">Still Learning. Still Building.</h2>
+                <p class="text-xl text-brand-text leading-relaxed mb-6 font-medium">
+                    I believe meaningful work begins with curiosity, grows through evidence, and becomes valuable when it solves problems that matter.
+                </p>
+                <p class="text-lg text-brand-muted leading-relaxed">
+                    I am interested in learning deeply, building thoughtfully, and contributing wherever economics, technology, research, and human needs intersect.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6 serif-heading">Let's Connect.</h2>
+            <p class="text-lg text-brand-muted max-w-2xl mx-auto mb-12">
+                I'm open to conversations around research, development economics, data, technology, entrepreneurship, partnerships, and opportunities to contribute to meaningful projects.
+            </p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-16 mb-16">
+                <a href="mailto:onyioaquah@gmail.com" class="text-2xl font-medium text-brand-text hover:text-brand-accent transition-colors">onyioaquah@gmail.com</a>
+            </div>
+
+            <div class="flex justify-center space-x-8 text-2xl">
+                <a href="https://x.com/Onyiobaziaquah" target="_blank" class="text-brand-muted hover:text-brand-accent transition" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/onyi_aquah/?next=%2F" target="_blank" class="text-brand-muted hover:text-brand-accent transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/onyiobazi.aquah.2025" target="_blank" class="text-brand-muted hover:text-brand-accent transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://substack.com/@chroniclesofonyiobazi" target="_blank" class="text-brand-muted hover:text-brand-accent transition" aria-label="Substack"><i class="fa-solid fa-bookmark"></i></a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-brand-border py-12 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left mb-6 md:mb-0">
+                <h3 class="font-bold text-lg text-brand-text uppercase tracking-widest">Onyiobazi Aquah</h3>
+                <p class="text-brand-muted text-sm mt-1">Economist. Researcher. Builder.</p>
+            </div>
+            <div class="text-center mb-6 md:mb-0 text-brand-muted text-sm">
+                Still learning. Still building. &copy; 2026 Onyiobazi Aquah.
+            </div>
+            <div class="flex space-x-6 text-lg">
+                <a href="mailto:onyioaquah@gmail.com" class="text-brand-muted hover:text-brand-accent transition"><i class="fa-regular fa-envelope"></i></a>
+                <a href="https://x.com/Onyiobaziaquah" target="_blank" class="text-brand-muted hover:text-brand-accent transition"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple active nav state
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
